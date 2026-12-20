@@ -1,0 +1,101 @@
+PASS [keys] Warm-up trap: 2 + 3 x 4 = shows 20 (no BODMAS)  <AC 2 + 3 x 4 =>: got 20, want 20
+PASS [keys] Warm-up: memory 3x4 + 5x6  <AC MRC MRC 3 x 4 M+ 5 x 6 M+ MRC>: got 42, want 42
+PASS [keys] Warm-up constant: 3000 x 5 = then 4 =: got [Fraction(15000, 1), Fraction(12000, 1)], want [Fraction(15000, 1), Fraction(12000, 1)]
+PASS [keys] MRC twice clears memory: got 0, want 0
+PASS Cost P1 C(20): got 2500, want 2500
+PASS Cost P1 AC(20): got 125, want 125
+PASS Cost P1 MC(20)=30+2x: got 70, want 70
+PASS Cost P1 C(21): got 2571, want 2571
+PASS Cost P1 21st unit: got 71, want 71
+PASS [keys] Cost P1 C(20)  <AC MRC MRC 20 x 20 M+ 30 x 20 M+ 1500 M+ MRC>: got 2500, want 2500
+PASS [keys] Cost P1 AC(20)  <AC 2500 / 20 =>: got 125, want 125
+PASS [keys] Cost P1 AC(20) by terms  <AC 1500 / 20 + 30 + 20 =>: got 125, want 125
+PASS [keys] Cost P1 MC(20)  <AC 2 x 20 + 30 =>: got 70, want 70
+PASS [keys] Cost TRAP 30 + 2 x 20 = gives 640  <AC 30 + 2 x 20 =>: got 640, want 640
+PASS [keys] Cost P1 C(21)  <AC MRC MRC 21 x 21 M+ 30 x 21 M+ 1500 M+ MRC>: got 2571, want 2571
+PASS [keys] Cost P1 21st unit  <AC 2571 - 2500 =>: got 71, want 71
+PASS Cost P2 C(10): got 1200, want 1200
+PASS Cost P2 AC(10): got 120, want 120
+PASS Cost P2 MC(10)=20+4x: got 60, want 60
+PASS Cost P2 C(11): got 1262, want 1262
+PASS Cost P2 11th unit: got 62, want 62
+PASS [keys] Cost P2 C(10)  <AC MRC MRC 2 x 10 x 10 M+ 20 x 10 M+ 800 M+ MRC>: got 1200, want 1200
+PASS [keys] Cost P2 AC(10)  <AC 1200 / 10 =>: got 120, want 120
+PASS [keys] Cost P2 MC(10)  <AC 4 x 10 + 20 =>: got 60, want 60
+PASS [keys] Cost P2 C(11)  <AC MRC MRC 2 x 11 x 11 M+ 20 x 11 M+ 800 M+ MRC>: got 1262, want 1262
+PASS [keys] Cost P2 MC trap check 20 + 4 x 10 would give 240  <AC 20 + 4 x 10 =>: got 240, want 240
+PASS [keys] Cost P2 11th unit  <AC 1262 - 1200 =>: got 62, want 62
+PASS AP P1 first term: got 252, want 252
+PASS AP P1 last term: got 999, want 999
+PASS AP P1 n: got 250, want 250
+PASS AP P1 sum: got 156375, want 156375
+PASS [keys] AP P1 250/3  <AC 250 / 3 =>: got 250/3, want 250/3
+PASS [keys] AP P1 first term 84x3  <AC 84 x 3 =>: got 252, want 252
+PASS [keys] AP P1 1000/3  <AC 1000 / 3 =>: got 1000/3, want 1000/3
+PASS [keys] AP P1 last term 333x3  <AC 333 x 3 =>: got 999, want 999
+PASS [keys] AP P1 n  <AC 999 - 252 / 3 + 1 =>: got 250, want 250
+PASS [keys] AP P1 sum  <AC 252 + 999 x 250 / 2 =>: got 156375, want 156375
+PASS AP P2 first: got 105, want 105
+PASS AP P2 last: got 995, want 995
+PASS AP P2 n: got 179, want 179
+PASS AP P2 sum: got 98450, want 98450
+PASS [keys] AP P2 n  <AC 995 - 105 / 5 + 1 =>: got 179, want 179
+PASS [keys] AP P2 sum  <AC 105 + 995 x 179 / 2 =>: got 98450, want 98450
+PASS SYD P1 sum of years: got 15, want 15
+PASS SYD P1 yearly: got [Fraction(15000, 1), Fraction(12000, 1), Fraction(9000, 1), Fraction(6000, 1), Fraction(3000, 1)], want [15000, 12000, 9000, 6000, 3000]
+PASS SYD P1 total: got 45000, want 45000
+PASS SYD P1 book values (amount part): got [Fraction(30000, 1), Fraction(18000, 1), Fraction(9000, 1), Fraction(3000, 1), Fraction(0, 1)], want [30000, 18000, 9000, 3000, 0]
+PASS [keys] SYD P1 sum of years  <AC 5 + 4 + 3 + 2 + 1 =>: got 15, want 15
+PASS [keys] SYD P1 per-unit  <AC 45000 / 15 =>: got 3000, want 3000
+PASS [keys] SYD P1 constant multiplier <AC 3000 x 5 = 4 = 3 = 2 = 1 =>: got [Fraction(15000, 1), Fraction(12000, 1), Fraction(9000, 1), Fraction(6000, 1), Fraction(3000, 1)], want [15000, 12000, 9000, 6000, 3000]
+PASS [keys] SYD P1 check total  <AC 15000 + 12000 + 9000 + 6000 + 3000 =>: got 45000, want 45000
+PASS SYD P2 amount: got 100000, want 100000
+PASS SYD P2 sum of years: got 10, want 10
+PASS SYD P2 yearly: got [Fraction(40000, 1), Fraction(30000, 1), Fraction(20000, 1), Fraction(10000, 1)], want [40000, 30000, 20000, 10000]
+PASS [keys] SYD P2 amount  <AC 110000 - 10000 =>: got 100000, want 100000
+PASS [keys] SYD P2 sum  <AC 4 + 3 + 2 + 1 =>: got 10, want 10
+PASS [keys] SYD P2 per-unit  <AC 100000 / 10 =>: got 10000, want 10000
+PASS [keys] SYD P2 constant multiplier <AC 10000 x 4 = 3 = 2 = 1 =>: got [Fraction(40000, 1), Fraction(30000, 1), Fraction(20000, 1), Fraction(10000, 1)], want [40000, 30000, 20000, 10000]
+PASS CS P1 p0: got 5, want 5
+PASS CS P1 integral 0..3: got 42, want 42
+PASS CS P1 CS: got 27, want 27
+PASS CS P1 shortcut b x0^2/2 + 2c x0^3/3: got 27, want 27
+PASS CS video example p=35-2x-x^2 p0: got 20, want 20
+PASS CS video example CS: got 27, want 27
+PASS CS shortcut identity holds for 192 cases: got True, want True
+PASS [keys] CS P1 p0  <AC MRC MRC 20 M+ 2 x 3 M- 3 x 3 M- MRC>: got 5, want 5
+PASS [keys] CS P1 term 20x  <AC 20 x 3 =>: got 60, want 60
+PASS [keys] CS P1 term x^2  <AC 3 x 3 =>: got 9, want 9
+PASS [keys] CS P1 term x^3/3  <AC 3 x 3 x 3 / 3 =>: got 9, want 9
+PASS [keys] CS P1 p0*x0  <AC 5 x 3 =>: got 15, want 15
+PASS [keys] CS P1 final chain  <AC 60 - 9 - 9 - 15 =>: got 27, want 27
+PASS [keys] CS P1 shortcut part 1  <AC 2 x 3 x 3 / 2 =>: got 9, want 9
+PASS [keys] CS P1 shortcut part 2  <AC 2 x 3 x 3 x 3 / 3 =>: got 18, want 18
+PASS [keys] CS P1 shortcut total  <AC 9 + 18 =>: got 27, want 27
+PASS CS P2 x0 from 4 = 100 - 8x: got 12, want 12
+PASS CS P2 p0: got 4, want 4
+PASS CS P2 integral 0..12: got 624, want 624
+PASS CS P2 CS: got 576, want 576
+PASS CS P2 triangle check 1/2 x 12 x 96: got 576, want 576
+PASS CS P2 shortcut (b=8,c=0): got 576, want 576
+PASS [keys] CS P2 x0  <AC 100 - 4 / 8 =>: got 12, want 12
+PASS [keys] CS P2 term 100x  <AC 100 x 12 =>: got 1200, want 1200
+PASS [keys] CS P2 term 4x^2  <AC 4 x 12 x 12 =>: got 576, want 576
+PASS [keys] CS P2 p0*x0  <AC 4 x 12 =>: got 48, want 48
+PASS [keys] CS P2 final chain  <AC 1200 - 576 - 48 =>: got 576, want 576
+PASS [keys] CS P2 shortcut  <AC 8 x 12 x 12 / 2 =>: got 576, want 576
+PASS ARR MATHEMATICS letters: got 11, want 11
+PASS ARR MATHEMATICS repeats: got [2, 2, 2], want [2, 2, 2]
+PASS ARR MATHEMATICS: got 4989600, want 4989600
+PASS ARR MATHEMATICS vowels together: got (10080, 12, 120960), want (10080, 12, 120960)
+PASS ARR ACCOUNTANT letters: got 10, want 10
+PASS ARR ACCOUNTANT repeats: got [2, 2, 2, 2], want [2, 2, 2, 2]
+PASS ARR ACCOUNTANT: got 226800, want 226800
+PASS ARR ACCOUNTANT vowels together: got (630, 12, 7560), want (630, 12, 7560)
+PASS [keys] ARR MATHEMATICS  <AC 11 x 10 x 9 x 8 x 7 x 6 x 5 x 4 x 3 x 2 / 8 =>: got 4989600, want 4989600
+PASS [keys] ARR MATHEMATICS vowels together  <AC 8 x 7 x 6 x 5 x 4 x 3 x 2 / 4 x 12 =>: got 120960, want 120960
+PASS [keys] ARR ACCOUNTANT  <AC 10 x 9 x 8 x 7 x 6 x 5 x 4 x 3 x 2 / 16 =>: got 226800, want 226800
+PASS [keys] ARR ACCOUNTANT vowels together  <AC 7 x 6 x 5 x 4 x 3 x 2 / 8 x 12 =>: got 7560, want 7560
+PASS ARR 11! fits 12-digit display: got True, want True
+
+ALL PASS
