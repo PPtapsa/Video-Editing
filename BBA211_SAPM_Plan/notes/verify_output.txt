@@ -1,0 +1,59 @@
+PASS CAPM Dell beta 1.2 9.0 want 9
+PASS CAPM General Mills beta 0.8 7.0 want 7
+PASS Megatron k % 16.0 want 16
+PASS Megatron D1 2.808 want 2.808
+PASS Megatron P0 35.1 want 35.1
+PASS Megatron rise % 17.0 want 17.0
+PASS SML required U 13.4 want 13.4
+PASS alpha U 6.6 want 6.6
+PASS SML required N 15.0 want 15.0
+PASS alpha N 10.0 want 10.0
+PASS SML required D 9.2 want 9.2
+PASS alpha D -5.8 want -5.799999999999999
+PASS Expected return % 15.0 want 15
+PASS New price at 13% 33.3333 want 33.33
+PASS Cost of equity % 15.0 want 15
+PASS E(A) 8.6667 want 8.67
+PASS E(B) 12.0 want 12
+PASS Var A 3.5556 want 3.56
+PASS SD A 1.8856 want 1.89
+PASS Var B 392.0 want 392
+PASS SD B 19.799 want 19.8
+PASS E(P) 50/50 10.3333 want 10.33
+PASS E(P) 10/90 11.6667 want 11.67
+PASS Cov AB -37.3333 want -37.33
+PASS Corr AB -1.0 want -1.0
+PASS Var P (cov method) 80.2222 want 80.22
+PASS Rp recession 23.0 want 23
+PASS Rp boom 4.0 want 4
+PASS Var P (direct) 80.2222 want 80.22
+PASS SD P 8.9567 want 8.96
+PASS CV A 0.2176 want 0.22
+PASS CV B 1.6499 want 1.65
+PASS Sharpe X 0.45 want 0.45
+PASS Treynor X 6.0 want 6.0
+PASS Jensen X 0.0 want 0.0
+PASS Sharpe Y 0.7 want 0.7
+PASS Treynor Y 8.75 want 8.75
+PASS Jensen Y 2.2 want 2.2
+PASS Bond value 951.9634 want 951.96
+PASS PVIFA 12%,3 2.4018 want 2.4018
+PASS PVIF 12%,3 0.7118 want 0.7118
+PASS Bond value via tables 951.98 want 951.98
+PASS YTM approx % 11.2821 want 11.28
+PASS NAV 12.5 want 12.5
+PASS HPR % 15.0 want 15
+PASS Rp 14.4 want 14.4
+PASS Var 115.36 want 115.36
+PASS SD 10.7406 want 10.74
+PASS Price from P/E 120.0 want 120
+PASS Min-risk wA = 176/196 0.898 want 0.898
+PASS Zero-coupon price 680.5832 want 680.58
+ALL PASS 51 checks
+PASS A-E required A 15.8 want 15.8
+PASS A-E required B 14.6 want 14.6
+PASS A-E required C 13.4 want 13.4
+PASS A-E required D 12.8 want 12.8
+PASS A-E required E 13.2 want 13.2
+[('A', 'under'), ('B', 'over'), ('C', 'under'), ('D', 'over'), ('E', 'under')]
+ALL PASS 56 checks
