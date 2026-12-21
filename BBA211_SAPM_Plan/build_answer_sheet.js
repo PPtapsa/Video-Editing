@@ -8,31 +8,31 @@ css = css.replace(/src:url\(fonts\/([^)]+?)\.woff2\)[^;}]*/g, (m, f) =>
   'src:url(data:font/woff2;base64,' + fs.readFileSync(path.join(fdir, f + '.woff2')).toString('base64') + ') format("woff2")');
 const M = s => s.replace(/\$\$([\s\S]+?)\$\$/g, (m, t) => katex.renderToString(t, { displayMode: true, throwOnError: true }))
                .replace(/\$([^$]+?)\$/g, (m, t) => katex.renderToString(t, { throwOnError: true }));
-const Q = (no, src, q, ans) => `<div class="q"><div class="qh"><b>${no}</b> <span class="m">${src}</span><br>${q}</div><div class="a"><b class="ans">Ans.</b> ${ans}</div></div>`;
+const Q = (no, src, q, ans) => { const n = no.match(/^\d+/)[0]; return `<div class="q"><div class="qh"><b>${no}</b> <span class="m">${src}</span> <span class="cnt">Asked ${(asked[n] || [0, 0])[0] + (asked[n] || [0, 0])[1]}× · expect ${EXP[n].replace(/<\/?b>/g, '')}</span><br>${q}</div><div class="a"><b class="ans">Ans.</b> ${ans}</div></div>`; };
 const T = (head, rows) => `<table class="t"><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<td><b>${c}</b></td>`).join('')}</tr>`).join('')}</table>`;
-const Y = (id, len) => `<a href="https://www.youtube.com/watch?v=${id}&t=0s">▶ youtu.be/${id}</a><br><span class="tm">0:00 → ${len}</span>`;
-const E = '<b class="ez">🟢 Easy</b>', EM = '<b class="em">🟡 Easy–Med</b>', MD = '<b class="em">🟡 Medium</b>';
+const Y = (id, len) => `<a href="https://www.youtube.com/watch?v=${id}&t=0s">▶ youtu.be/<wbr>${id}</a><br><span class="tm">0:00 → ${len}</span>`;
+const E = '<b class="ez">Easy</b>', EM = '<b class="em">Easy–<wbr>Med</b>', MD = '<b class="em">Medium</b>';
 const VH = c => `<b class="vh">Very high</b> ${c}`, HI = c => `<b class="hi">High</b> ${c}`, MDc = c => `<b class="md">Medium</b> ${c}`;
 
 // ---------------- INDEX (pages 1–2) ----------------
 const rows = [
- ['1','Risk: types, measurement, systematic vs unsystematic, diversification','systematic and unsystematic risk hindi',Y('3L-SeN5m5fs','6:38'),'12 (full Q)',VH('both papers'),E],
- ['2','Fundamental analysis: EIC framework; fundamental vs technical','EIC approach fundamental analysis hindi',Y('mR8K5bxt_Y4','16:25'),'12',VH('both papers'),E],
- ['3','Dow theory: tenets, 3 trends, use for traders','dow theory technical analysis hindi',Y('D3_59Vnv1nc','9:30'),'5–12',VH('both papers'),E],
- ['4','Efficient market hypothesis: 3 forms, inefficiencies','efficient market hypothesis hindi',Y('sq5L53BLlnM','16:39'),'6–12',VH('both papers'),E],
- ['5','CAPM: formula, assumptions, limits + numericals','CAPM numerical hindi',Y('pP5hK_3ikuc','18:56'),'6–12',VH('both papers'),E],
- ['6','Share valuation: dividend discount (Gordon), P/E','gordon growth model dividend discount numerical',Y('TlH3_iOHX3s','7:24')+' (Eng)','4–6',VH('both papers'),EM],
- ['7','CML vs SML; over/undervalued shares','CML vs SML difference',Y('kvZ1yyRujZs','6:50'),'5–6',VH('both papers'),MD],
- ['8','Investment vs speculation vs gambling','investment speculation gambling difference hindi',Y('ApT4bjll7yw','10:34'),'5',HI('2024 paper'),E],
- ['9','Mutual funds: NAV, types, ETF vs MF, money market MF','mutual fund NAV hindi; ETF vs mutual fund',Y('K8YYbdF-F-I','6:25'),'5–12',HI('2024 paper (3 parts)'),E],
- ['10','Bonds: value, YTM, coupon vs zero-coupon, bond risks, yield curve','bond valuation YTM hindi',Y('EcHRXAv41S8','17:21'),'4–6',VH('both papers'),MD],
- ['11','Portfolio return &amp; risk: 2 stocks, SD, covariance, correlation','portfolio return and risk two assets',Y('Lp1p-Xeek1k','12:55')+' (Eng)','12',HI('2023 paper (full Q)'),MD],
- ['12','Markowitz model, efficient frontier, minimum-risk portfolio','markowitz efficient frontier hindi',Y('ysNAwWix4ZA','7:43'),'4–6',VH('both papers'),MD],
- ['13','Sharpe, Treynor, Jensen (fund performance)','sharpe treynor jensen numerical',Y('7pcCVYGvT0U','13:49'),'6',MDc('new in syllabus'),E],
- ['14','Technical tools: support/resistance, head &amp; shoulders, moving averages','support resistance head and shoulders hindi','Search the keyword','5',HI('2023 paper'),MD],
- ['15','APT vs CAPM','arbitrage pricing theory vs CAPM','Search the keyword','5–6',MDc('syllabus only'),MD],
- ['16','Investment options in India; asset allocation; passive vs active','investment avenues in India','Search the keyword','6–12',HI('2024 paper'),E],
- ['17','Short notes bank (for a compulsory Q1)','—','—','2–5 each','—',E],
+ ['1','Risk: types, measurement, systematic vs unsystematic, diversification','systematic and unsystematic risk hindi',Y('3L-SeN5m5fs','6:38'),'<b>1</b> long Q (12)',E],
+ ['2','Fundamental analysis: EIC framework; fundamental vs technical','EIC approach fundamental analysis hindi',Y('mR8K5bxt_Y4','16:25'),'<b>1</b> long Q (12)',E],
+ ['3','Dow theory: tenets, 3 trends, use for traders','dow theory technical analysis hindi',Y('D3_59Vnv1nc','9:30'),'<b>1</b> Q (5–12)',E],
+ ['4','Efficient market hypothesis: 3 forms, inefficiencies','efficient market hypothesis hindi',Y('sq5L53BLlnM','16:39'),'<b>1</b> Q (6–12)',E],
+ ['5','CAPM: formula, assumptions, limits + numericals','CAPM numerical hindi',Y('pP5hK_3ikuc','18:56'),'<b>1–2</b> Qs (theory + numerical)',E],
+ ['6','Share valuation: dividend discount (Gordon), P/E','gordon growth model dividend discount numerical',Y('TlH3_iOHX3s','7:24')+' (Eng)','<b>1</b> numerical (4–6)',EM],
+ ['7','CML vs SML; over/undervalued shares','CML vs SML difference',Y('kvZ1yyRujZs','6:50'),'<b>1</b> part (5–6)',MD],
+ ['8','Investment vs speculation vs gambling','investment speculation gambling difference hindi',Y('ApT4bjll7yw','10:34'),'<b>1</b> short part (5)',E],
+ ['9','Mutual funds: NAV, types, ETF vs MF, money market MF','mutual fund NAV hindi; ETF vs mutual fund',Y('K8YYbdF-F-I','6:25'),'<b>1–2</b> parts (5–12)',E],
+ ['10','Bonds: value, YTM, coupon vs zero-coupon, bond risks, yield curve','bond valuation YTM hindi',Y('EcHRXAv41S8','17:21'),'<b>1–2</b> parts (4–6 each)',MD],
+ ['11','Portfolio return &amp; risk: 2 stocks, SD, covariance, correlation','portfolio return and risk two assets',Y('Lp1p-Xeek1k','12:55')+' (Eng)','<b>0–1</b> long numerical (12)',MD],
+ ['12','Markowitz model, efficient frontier, minimum-risk portfolio','markowitz efficient frontier hindi',Y('ysNAwWix4ZA','7:43'),'<b>1</b> part (4–6)',MD],
+ ['13','Sharpe, Treynor, Jensen (fund performance)','sharpe treynor jensen numerical',Y('7pcCVYGvT0U','13:49'),'<b>0–1</b> numerical (6)',E],
+ ['14','Technical tools: support / resistance, head &amp; shoulders, moving averages','support resistance head and shoulders hindi','<i>(no video picked: search this)</i>','<b>0–1</b> short part (5)',MD],
+ ['15','APT vs CAPM','arbitrage pricing theory vs CAPM','<i>(no video picked: search this)</i>','<b>0–1</b> part (5–6)',MD],
+ ['16','Investment options in India; asset allocation; passive vs active','investment avenues in India','<i>(no video picked: search this)</i>','<b>0–1</b> long Q (6–12)',E],
+ ['17','Short notes bank (for a compulsory Q1)','—','','<b>2–4</b> notes (2–5 each)',E],
 ];
 const skip = [
  ['Sharpe optimal portfolio (cut-off rate, residual variance)','2023 Q8(b)','Long table, hard'],
@@ -41,24 +41,29 @@ const skip = [
  ['Green investing','2024 Q9','No longer in the BBA 211 syllabus'],
 ];
 const pyq = [
- ['BBA-310 Jun 2024','Q1(a) investment vs speculation vs gambling → 8 · Q1(b) YTM → 10 · Q1(c) Dow theory → 3 · Q1(d) CML vs SML → 7 · Q1(e) ETF vs MF → 9 · Q1(f) NAV → 9 · Q2 risk → 1 · Q3 investment options → 16 · Q4(a) Megatron (CAPM + Gordon) → 5 · Q4(b) efficient frontier → 12 · Q4(c) coupon vs non-coupon bonds → 10 · Q5 CAPM → 5 · Q6 fundamental vs technical → 2 · Q7 EMH → 4 · Q8 money market MF → 9 · Q9 green investing → skip'],
- ['MS-225 Feb 2023','Q1 two stocks, boom/recession → 11 · Q2 short notes: yield curve → 10, leveraged portfolio → 17, minimum-risk portfolio → 12, coefficient of determination → 17, head &amp; shoulders → 14, EMH → 4, security analysis → 17, call money market → 17, ratio analysis → 2 · Q3 Dow theory → 3 · Q4 fundamental analysis → 2 · Q5(a) CAPM → 5 · Q5(b) diversification → 1 · Q6 Gordon + CAPM → 6 · over/undervalued (SML) → 7 · risk → 1 · cost of equity → 6 · optimal portfolio → skip'],
+ ['BBA-310 Jun 2024','Q1(a) investment vs speculation vs gambling → 8 · Q1(b) YTM → 10 · Q1(c) Dow theory → 3 · Q1(d) CML vs SML → 7 · Q1(e) ETF vs MF → 9 · Q1(f) NAV → 9 · Q2 risk → 1 · Q3 investment options → 16 · Q4(a) Megatron (CAPM + Gordon) → 5, 6 · Q4(b) efficient frontier → 12 · Q4(c) coupon vs non-coupon bonds → 10 · Q5 CAPM → 5 · Q6 fundamental vs technical → 2 · Q7 EMH → 4 · Q8 money market MF → 9 · Q9 green investing → skip'],
+ ['MS-225 Feb 2023','Q1 two stocks, boom/recession → 11 · Q2 short notes: yield curve → 10, leveraged portfolio → 17, minimum-risk portfolio → 12, coefficient of determination → 17, head &amp; shoulders → 14, EMH → 4, security analysis → 17, call money market → 17, ratio analysis → 2 · Q3 Dow theory → 3 · Q4 fundamental analysis → 2 · Q5(a) CAPM → 5 · Q5(b) diversification → 1 · Q6 Gordon + CAPM → 6, 5 · over/undervalued (SML) → 7 · risk → 1 · cost of equity → 6 · optimal portfolio → skip'],
 ];
+const asked = {}; // answer no. -> [2024 count, 2023 count], counted from the map above
+pyq.forEach((r, k) => { for (const m of r[1].matchAll(/→ (\d+(?:, \d+)*)/g)) m[1].split(', ').forEach(n => { (asked[n] = asked[n] || [0, 0])[k]++; }); });
+const AK = n => { const [a, b] = asked[n] || [0, 0]; return a + b ? `<b>${a + b}×</b> (2024: ${a}, 2023: ${b})` : '<b>0×</b> (only in syllabus)'; };
+const CH = n => { const [a, b] = asked[n] || [0, 0]; return a && b ? '<b class="vh">Very high</b>' : a || b ? '<b class="hi">High</b>' : '<b class="md">Medium</b>'; };
+const EXP = {}; rows.forEach(r => EXP[r[0]] = r[4]);
+console.log('asked', JSON.stringify(asked));
 const index = `<h1>BBA211 Security Analysis &amp; Portfolio Management: index</h1>
-<p class="sub"><b>Past papers used:</b> BBA-310 June 2024 (this same course under its old code, 75 marks) and MS-225 Feb 2023 (same subject). <b>The Jan 2026 BBA 211 paper is not online anywhere I could reach</b>, so “Chance” is based on these two papers plus the BBA 211 syllabus. It is a prediction, not a guarantee. <b>Ans.</b> = answer number from page 3. Every number was checked in Python (56 checks, all pass).</p>
+<p class="sub"><b>Past papers used:</b> BBA-310 June 2024 (this course under its old code) and MS-225 Feb 2023 (same subject). <b>The Jan 2026 BBA 211 paper is not online</b>, so the counts below are predictions from these two papers plus the syllabus, not a guarantee. <b>Ans.</b> = answer number (from page 3). All numbers checked in Python (56 checks).</p>
 <div class="box"><b>Expected paper:</b> 60 marks, 3 hours. Other 60-mark papers of this scheme say “attempt any 5 of 8 questions”, 12 marks each (often 6 + 6); some make Q1 (short notes) compulsory. This paper is <b>mostly theory</b>: learn the points and the tables, then write them out with headings.</div>
-<table class="ix"><colgroup><col style="width:4.5%"><col style="width:27%"><col style="width:19%"><col style="width:23.5%"><col style="width:7%"><col style="width:10%"><col style="width:9%"></colgroup><tr><th>Ans.</th><th>Topic keyword</th><th>Search on YouTube</th><th>Video (Hindi unless marked)</th><th>Marks</th><th>Chance</th><th>Difficulty</th></tr>
-${rows.map(r => `<tr><td class="c">${r[0]}</td><td><b>${r[1]}</b></td><td class="kw">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td></tr>`).join('')}
+<table class="ix"><colgroup><col style="width:5.5%"><col style="width:21.5%"><col style="width:34%"><col style="width:16%"><col style="width:13%"><col style="width:10%"></colgroup><tr><th>Ans.</th><th>Topic keyword</th><th>YouTube: search keyword + video (Hindi unless marked)</th><th>Asked before + chance</th><th>Expected in your paper</th><th>Diffi&shy;culty</th></tr>
+${rows.map(r => `<tr><td class="c">${r[0]}</td><td><b>${r[1]}</b></td><td><span class="kw">${r[2]}</span><br>${r[3]}</td><td>${AK(r[0])}<br>${CH(r[0])}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}
 </table>
-<p class="sub" style="margin-top:3px"><b>Chance:</b> Very high = asked in both papers · High = asked in one paper · Medium = in the syllabus but not yet asked. Videos were picked from YouTube search results (views, length, language); I could not watch them, so if a video doesn't suit you, search the keyword instead.</p>
+<p class="sub" style="margin-top:3px"><b>Asked before</b> = questions or parts on this topic in the 2 past papers (counted from the map below). <b>Expected</b> = my estimate for your paper. <b>Chance:</b> Very high = both papers · High = one paper · Medium = syllabus only. Videos come from search results and were not watched; if one doesn't suit you, search the keyword.</p>
 <div class="two">
 <div class="plan p20"><b>🎯 Plan for 20 marks (about 2½ hours)</b><br>Learn <b>Ans. 1, 2, 3, 4, 5</b> and 8. In the hall pick the two questions you know best (risk / fundamental analysis / EMH / Dow theory) and write them in full: 2 × 12 = 24. Then add any short part you know.</div>
 <div class="plan p40"><b>🚀 Plan for 40 marks (about 5 hours)</b><br>All of the 20-mark plan, then <b>6, 7, 9, 10, 13</b>, then 11 and 12. That covers about 4 full questions plus the short parts. Numericals (5, 6, 7, 11, 13) are full marks if the formula line is written.</div>
 </div>
 <h2>Past questions → answer number</h2>
 <table class="ix"><tr><th style="width:15%">Paper</th><th>Question → Ans.</th></tr>${pyq.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</table>
-<h2>Skip these (long or out of syllabus)</h2>
-<table class="ix"><tr><th>Topic</th><th>Seen in</th><th>Why skip</th></tr>${skip.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>
+<p class="sub" style="margin-top:4px"><b>⛔ Skip (long or out of syllabus):</b> Sharpe optimal portfolio (2023 Q8b) · two-stage dividend model (learn only the formula in Ans. 6) · three-asset Markowitz · green investing (2024 Q9, not in the BBA 211 syllabus).</p>
 <div style="break-after:page"></div>`;
 
 // ---------------- SVG diagrams ----------------
@@ -336,10 +341,10 @@ h1{font-size:14.5pt;margin:0 0 2px;color:#0d3d8a}h2{font-size:12.5pt;margin:5px 
 p{margin:2px 0}ol,ul{margin:1px 0 2px;padding-left:20px}li{margin:0}
 .box{border:1.5px solid #b06a00;background:#fff6e6;border-radius:6px;padding:3px 7px;margin:3px 0 4px}
 .q{border:1.5px solid #1f5fbf;border-radius:6px;margin:0 0 6px}
-.qh{background:#e6eefb;padding:3px 8px;border-radius:5px 5px 0 0;break-after:avoid}.qh .m{color:#1f5fbf;font-weight:700;font-size:11pt}
+.qh{background:#e6eefb;padding:3px 8px;border-radius:5px 5px 0 0;break-after:avoid}.qh .m{color:#1f5fbf;font-weight:700;font-size:11pt}.qh .cnt{background:#fff3cd;border:1px solid #e0b100;border-radius:4px;padding:0 4px;font-weight:700;font-size:11pt;white-space:nowrap}
 .a{padding:1px 8px 3px}.ans{color:#b3261e}.katex{font-size:1.05em}.katex-display{margin:2px 0;text-align:left}.katex-display>.katex{text-align:left}
 a{color:#0b4fb3;font-weight:700;text-decoration:none}
-.ix{border-collapse:collapse;width:100%}.ix th{background:#1f5fbf;color:#fff;text-align:left;padding:2px 4px;font-size:11pt}
+.ix{border-collapse:collapse;width:100%;table-layout:fixed}.ix th{background:#1f5fbf;color:#fff;text-align:left;padding:2px 4px;font-size:11pt}
 .ix td{border:1px solid #b9c6dd;padding:1px 3px;line-height:1.22;vertical-align:top;font-size:11pt}.ix tr:nth-child(even) td{background:#f3f7fd}
 .ix .c{text-align:center;font-weight:800}.kw{font-style:italic;color:#333}.tm{font-weight:700;white-space:nowrap}
 .vh{color:#1b7a2c}.hi{color:#b06a00}.md{color:#666}.ez{color:#1b7a2c;white-space:nowrap}.em{color:#a06000;white-space:nowrap}
@@ -352,9 +357,13 @@ a{color:#0b4fb3;font-weight:700;text-decoration:none}
 </style></head><body>${M(body)}</body></html>`;
 fs.writeFileSync(OUT + '.html', html);
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage();
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 718, height: 1000 } }); // 190 mm printable width
   await p.goto('file://' + OUT + '.html'); await p.emulateMedia({ media: 'print' });
   const minFont = await p.evaluate(() => { let m = 99; document.querySelectorAll('body *').forEach(e => { if (e.closest('svg') || e.closest('.katex')) return; const t = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()); if (t) m = Math.min(m, parseFloat(getComputedStyle(e).fontSize) * 0.75); }); return m; });
+  const ovf = await p.evaluate(() => { const W = document.documentElement.clientWidth, bad = [];
+    if (document.documentElement.scrollWidth > W) bad.push('page ' + document.documentElement.scrollWidth);
+    document.querySelectorAll('td,th').forEach(e => { if (e.scrollWidth > e.clientWidth + 1) bad.push(e.textContent.slice(0, 40)); }); return bad; });
+  if (ovf.length) { console.log('OVERFLOW', ovf); process.exitCode = 1; }
   await p.pdf({ path: OUT + '.pdf', format: 'A4', printBackground: true, preferCSSPageSize: true });
   await b.close(); console.log('ok, min font pt =', minFont);
 })();
