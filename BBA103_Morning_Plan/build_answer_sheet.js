@@ -8,7 +8,41 @@ css = css.replace(/src:url\(fonts\/([^)]+?)\.woff2\)[^;}]*/g, (m, f) =>
 const M = s => s.replace(/\$\$([\s\S]+?)\$\$/g, (m, t) => katex.renderToString(t, { displayMode: true, throwOnError: true }))
                .replace(/\$([^$]+?)\$/g, (m, t) => katex.renderToString(t, { throwOnError: true }));
 const Q = (no, marks, q, ans) => `<div class="q"><div class="qh"><b>${no}</b> <span class="m">${marks}</span> ${q}</div><div class="a"><b>Ans.</b>${ans}</div></div>`;
-const body = `
+
+const Y = (id, t, a, b) => `<a href="https://www.youtube.com/watch?v=${id}&t=${t}s">▶ youtu.be/${id}</a><br><span class="tm">Start ${a} → Stop ${b}</span>`;
+const rows = [
+ ['1','Cost function: AC, MC, actual cost of next unit','cost function average cost marginal cost next unit',Y('uPp1QZZKc8E',0,'0:00','5:23')+' (Eng)','6 (any-5 paper)<br>10 (Q1-compulsory paper)','<b class="vh">Very high</b><br>3/3, same numbers'],
+ ['2','AP: sum of numbers divisible by 3','sum of numbers between 250 and 1000 divisible by 3',Y('yhEgHT7-O9Q',3,'0:03','3:32')+' (Hindi, exact Q)','6 / 5','<b class="vh">Very high</b><br>3/3, same numbers'],
+ ['3','AP: first term from d and t₇','AP common difference nth term first term','No clip needed (1 formula)','6','<b class="hi">High</b><br>2/3, same numbers'],
+ ['4','Chain rule: y = √u','chain rule dy/du du/dx y = root u',Y('7gKRqoOeyPA',14,'0:14','0:30')+' (chain step)','6 / 5','<b class="vh">Very high</b><br>3/3, same numbers'],
+ ['5','Implicit differentiation: x³ + y³ = xy','implicit differentiation x^3 + y^3 = 3xy',Y('7gKRqoOeyPA',0,'0:00','1:46')+' (Eng)','6','<b class="hi">High</b><br>2/3, same numbers'],
+ ['6','Consumer\'s surplus (integration)','consumer surplus integration demand function hindi',Y('rORLQUuVOSg',36,'0:36','7:02')+' (Hindi)','6 / 5','<b class="vh">Very high</b><br>3/3 (2 with same numbers)'],
+ ['7','Consumer\'s surplus, linear demand','consumer surplus p = 100 − 8x','Same clip as row 6','6','<b class="md">Medium</b><br>1/3'],
+ ['8','Area under a curve: y = x², x = 2 to 3','area under curve definite integration y = x^2','No clip needed (same rule as row 6)','6','<b class="hi">High</b><br>2/3, same numbers'],
+ ['9','Depreciation: sum-of-years\'-digits (SYD), matrix','sum of years digits depreciation matrix two machines',Y('-tZyJaxhif4',395,'6:35','13:26')+' (Eng)','6','<b class="hi">High</b><br>2/3, same numbers'],
+ ['10','Arrangements: vowels together (ACCOUNTANT)','arrangements vowels together repeated letters',Y('Cbkm4HLy41M',500,'8:20','13:10')+' (Eng)','6','<b class="vh">Very high</b> (type)<br>3/3, new word each time'],
+ ['11','Arrangements: no two vowels together (EXAMINATION)','no two vowels together gap method permutation',Y('7CCDN4q3Ud4',534,'8:54','10:42')+' (Eng)','6','<b class="md">Medium</b><br>1/3 exact, type 3/3'],
+ ['12','Short: MATHEMATICS, cricket team (nCr)','permutation repeated letters MATHEMATICS; combination cricket team captain','Row 10 clip covers repeats','5 each','<b class="md">Medium</b><br>Q1-compulsory paper only'],
+];
+const skip = [
+ ['Cayley–Hamilton theorem (A³ − 7A² − 5A + 13I = O, A⁻¹)','cayley hamilton theorem 3x3 matrix inverse','6 / 10','3/3, very long'],
+ ['Gauss–Jordan / Cramer\'s rule (3 equations)','gauss jordan method 3 equations / cramer rule 3x3','6 / 10','3/3, long'],
+ ['Mathematical induction (1³ + … + n³, 1 + … + n)','mathematical induction sum of cubes','6 / 10','3/3, medium'],
+ ['Integration by parts (∫x log x, ∫log x/√x)','integration by parts x log x','6 / 10','3/3, medium'],
+ ['Absolute max/min on [a, b]','absolute maximum minimum closed interval','6 / 5','3/3, new function each time'],
+];
+const index = `<h1>BBA103 Business Mathematics: index of repeated questions</h1>
+<p class="sub"><b>Chance</b> = how many of the last 3 papers (Jan 2024, Dec 2024, Jan 2026) asked it. This is a prediction, not a guarantee. <b>Marks</b>: "any 5 of 8" paper / "Q1 compulsory" paper. Links open at the start time. Stop at the stop time. <b>Ans.</b> = the answer number on page 3 onward.</p>
+<table class="ix"><tr><th>Ans.</th><th>Topic keyword</th><th>Search on YouTube</th><th>Video (start → stop)</th><th>Marks</th><th>Chance</th></tr>
+${rows.map(r => `<tr><td class="c">${r[0]}</td><td><b>${r[1]}</b></td><td class="kw">${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}
+</table>
+<h2>Also repeated, but long: skip unless you have spare time</h2>
+<table class="ix"><tr><th>Topic keyword</th><th>Search on YouTube</th><th>Marks</th><th>Chance</th></tr>
+${skip.map(r => `<tr><td><b>${r[0]}</b></td><td class="kw">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}
+</table>
+<p class="sub" style="margin-top:4px"><b>Order to learn:</b> 1 → 2 → 3 → 4 → 5 → 6 → 8 → 9 → 10 → 11. In the hall, attempt these first and write the formula line every time: it earns method marks.</p>
+<div style="break-after:page"></div>`;
+const body = index + `
 <h1>BBA103 Business Mathematics: answer sheet for the repeated questions</h1>
 <p class="sub">Write it exactly like this: <b>Given → formula → put the values → ∴ answer</b>. Every answer was checked in Python. Order = what to learn first.</p>
 ${Q('1. Cost', '[Jan 24 Q4a · Dec 24 Q5 · Jan 26 Q4a]', 'The total cost $C(x)=1500+30x+x^2$. Find (i) AC (ii) MC (iii) MC when 20 units are produced (iv) the actual cost of producing the 21st unit.',
@@ -103,6 +137,11 @@ h1{font-size:15pt;margin:0 0 2px}.sub{margin:0 0 6px;font-size:11pt}
 .qh{background:#e6eefb;padding:3px 8px;border-radius:5px 5px 0 0}.qh .m{color:#1f5fbf;font-weight:700;font-size:11pt}
 .a{padding:0 8px 2px}.a>b{color:#b3261e}.katex{font-size:1.08em}.katex-display{margin:2px 0;text-align:left}
 .katex-display>.katex{text-align:left}
+h2{font-size:13pt;margin:8px 0 3px}a{color:#0b4fb3;font-weight:700;text-decoration:none}
+.ix{border-collapse:collapse;width:100%}.ix th{background:#1f5fbf;color:#fff;text-align:left;padding:3px 5px;font-size:11pt}
+.ix td{border:1px solid #b9c6dd;padding:3px 5px;vertical-align:top;font-size:11pt}.ix tr:nth-child(even) td{background:#f3f7fd}
+.ix .c{text-align:center;font-weight:800}.kw{font-style:italic;color:#333}.tm{font-weight:700;white-space:nowrap}
+.vh{color:#1b7a2c}.hi{color:#b06a00}.md{color:#666}
 </style></head><body>${M(body)}</body></html>`;
 fs.writeFileSync(OUT + '.html', html);
 (async () => {
