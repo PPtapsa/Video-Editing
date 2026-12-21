@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BBA103 PYQ Analysis</title>
+<style>
+  @page { size: A4; margin: 9mm 10mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Inter", "Noto Sans", "DejaVu Sans", Arial, sans-serif; font-size: 11pt; line-height: 1.3; color: #1b1b1b; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2px; }
+  h2 { font-size: 13.5pt; margin: 8px 0 4px; padding: 3px 8px; color: #fff; background: #2b2b2b; border-radius: 5px; }
+  h3 { font-size: 12pt; margin: 6px 0 2px; }
+  p { margin: 3px 0; }
+  a { color: #0b4fb3; text-decoration: none; font-weight: 600; word-break: break-all; }
+  tr { break-inside: avoid; } h2 { break-after: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 3px 0 5px; }
+  td, th { border: 1px solid #b9b9b9; padding: 2.5px 5px; vertical-align: top; font-size: 11pt; }
+  th { background: #e9e9e9; text-align: left; }
+  .verdict { background: #e8f5e9; border-left: 6px solid #2e7d32; padding: 5px 9px; margin: 5px 0; }
+  .warn { background: #fff6d6; border-left: 6px solid #e0a800; padding: 4px 9px; margin: 5px 0; }
+  .bad { background: #fdeceb; border-left: 6px solid #b3261e; padding: 4px 9px; margin: 5px 0; }
+  .learn td:first-child { border-left: 6px solid #2e7d32; }
+  .opt td:first-child { border-left: 6px solid #e0a800; }
+  .skip td:first-child { border-left: 6px solid #b3261e; }
+  .learn { background: #f3faf3; } .opt { background: #fffbea; } .skip { background: #fdf3f2; }
+  .tag { display: inline-block; border-radius: 4px; padding: 0 5px; font-weight: 800; color: #fff; white-space: nowrap; }
+  .L { background: #2e7d32; } .O { background: #b07d00; } .S { background: #b3261e; } .N { background: #1f5fbf; }
+  .ok { color: #2e7d32; font-weight: 800; } .no { color: #b3261e; font-weight: 800; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .small-note { color: #333; }
+  ul { margin: 2px 0 3px 18px; padding: 0; } li { margin: 1px 0; }
+  .nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <h1>BBA103 PYQ Analysis: the last three papers, checked</h1>
+  <p><b>Papers read in full:</b> Jan 2024, Dec 2024 and Dec 2025–Jan 2026 (the latest one). All are 60 marks and 3 hours, the same as your paper on Tue 22 Dec 2026. I also read Feb 2023 for context. It is an old 75-mark scheme, so it carries less weight.</p>
+  <p class="small-note">Source: scanned copies on an unofficial paper site. The scan text was checked against the same site's typed question list. Every answer below was solved again in Python (53 checks, all pass).</p>
+
+  <div class="verdict"><b>Verdict.</b> Yes, your important questions are truly important. <b>The Dec 2025–Jan 2026 paper repeated 9 of its 16 parts word for word from Jan 2024, and 4 more were the same type with new numbers.</b> But the list was missing <b>three very easy repeats</b> and had <b>one incomplete question</b>. Both are fixed in plan v2:
+  <ul>
+    <li><span class="tag N">NEW</span> AP first term (d = 3, 7th term 11 → <b>−7</b>), 2 of 3 papers, 6 marks, a 5-minute learn.</li>
+    <li><span class="tag N">NEW</span> Area under y = x² from x = 2 to 3 → <b>19/3</b>, 2 of 3 papers, 6 marks. It sits in the <b>same question</b> as consumer's surplus.</li>
+    <li><span class="tag N">NEW</span> Chain rule y = √u, u = 5 + 7x + x³, in <b>all 3 papers</b> with the same wording. It is a 3-line answer to memorise.</li>
+    <li><span class="tag S">FIX</span> The depreciation question has <b>two machines</b> (₹45,000 <i>and</i> ₹30,000) and asks for one matrix for both. The old plan covered only the first machine.</li>
+  </ul></div>
+
+  <h2>1 · The two paper layouts</h2>
+  <table>
+    <tr><th></th><th>Layout A: Jan 2024 and Dec 2025–Jan 2026 (latest)</th><th>Layout B: Dec 2024</th></tr>
+    <tr><td><b>Rule</b></td><td>"Attempt any five questions." There are 8 questions, each split as (a) 6 + (b) 6 = 12 marks.</td><td>Q1 is compulsory: answer <b>any 4 of 8</b> short parts × 5 = 20. Then 4 pairs of "Q <i>or</i> Q", 10 marks each.</td></tr>
+    <tr><td><b>Your 5 core types</b></td><td>AP sum 6 · Cost 6 · CS 6 · SYD 6 · Arrangement 6 = <b>30 of the marks on offer</b></td><td>AP sum 5 · CS 5 · MATHEMATICS 5 (all in Q1) · Cost 10 = <b>25</b>. There is no SYD question.</td></tr>
+    <tr><td><b>Theory</b></td><td>0 marks</td><td>0 marks</td></tr>
+  </table>
+  <div class="warn"><b>"Reappear" vs "regular":</b> none of the papers is labelled reappear. All three say "END TERM EXAMINATION, FIRST SEMESTER", so I cannot tell which one reappear students sat. <b>Prepare for both layouts.</b> Layout A appeared 2 times out of 3, including the most recent paper, so it is the more likely one. This is a prediction, not a promise.</div>
+
+  <h2>2 · Your earlier list: what was right, what was wrong</h2>
+  <table>
+    <tr><th>Claim</th><th>Check against the papers</th></tr>
+    <tr><td>Theory is close to 0%</td><td><span class="ok">✓</span> 0 theory marks in 2024–2026. Feb 2023 had one 5-mark "define" part.</td></tr>
+    <tr><td>The core topics are worth about 25–30 of 60</td><td><span class="ok">✓</span> 30 marks in Layout A, 25 in Layout B (see the table above).</td></tr>
+    <tr><td>They repeat in both layouts</td><td><span class="ok">✓</span> AP sum, cost, CS and arrangements: yes. <span class="no">✗</span> SYD appears only in Layout A.</td></tr>
+    <tr><td>Sum 250–1000 ÷ 3 = 1,56,375</td><td><span class="ok">✓</span> All 3 papers, word for word. Jan 2024 Q8(b), Dec 2024 Q1(d), Jan 2026 Q8(b).</td></tr>
+    <tr><td>C = 1500 + 30x + x²: AC 125, MC 70, 21st unit 71</td><td><span class="ok">✓</span> All 3 papers, word for word. Jan 2024 Q4(a), Dec 2024 Q5 (10 marks), Jan 2026 Q4(a). The paper asks AC and MC as <i>formulas</i> first, then MC at 20.</td></tr>
+    <tr><td>CS 27 (p = 20 − 2x − x², x = 3) and 576 (p = 100 − 8x, p = 4)</td><td><span class="ok">✓</span> 27 in Dec 2024 Q1(e) and Jan 2026 Q6(a). 576 in Jan 2024 Q6(a).</td></tr>
+    <tr><td>SYD 15000…3000 on 45,000</td><td><span class="no">✗ incomplete.</span> The real question has M₁ = 45,000 <b>and</b> M₂ = 30,000, 5 years, scrap nil, "using matrix notation". The answer is a 5×2 matrix. M₂: 10000, 8000, 6000, 4000, 2000.</td></tr>
+    <tr><td>MATHEMATICS 49,89,600 · ACCOUNTANT 2,26,800 / 7,560</td><td><span class="ok">✓</span> MATHEMATICS: Dec 2024 Q1(a) and Feb 2023. ACCOUNTANT: Jan 2026 Q2(b). <span class="no">✗ missing:</span> Jan 2024 Q2(b) asked EXAMINATION, with "no two vowels together" (10,800, gap method).</td></tr>
+  </table>
+</section>
+
+<section class="page">
+  <h2>3 · Every question type in the last 3 papers, ranked for a student with no maths background</h2>
+  <p class="small-note">"Papers" = how many of the 3 papers asked it. "Exact" = the same numbers repeated. Ease is for someone with no maths background: <b>Very easy</b> ≤ 5 min to learn · <b>Easy</b> ≈ 15 min · <b>Medium</b> 30+ min · <b>Hard</b> not worth it in 2 hours.</p>
+  <table>
+    <tr><th>Type, and how the paper words it</th><th class="nowrap">Where asked (marks)</th><th>Papers</th><th>Ease</th><th>Verdict</th></tr>
+    <tr class="learn"><td><b>Cost function.</b> "The total cost C(x) = 1500 + 30x + x²… determine (i) AC (ii) MC (iii) MC when 20 units (iv) actual cost of producing the 21st unit". Answers: 1500/x + 30 + x · 30 + 2x · 70 · 71</td><td>J24 Q4a (6) · D24 Q5 (10) · J26 Q4a (6)</td><td>3/3 exact</td><td>Easy</td><td><span class="tag L">LEARN</span></td></tr>
+    <tr class="learn"><td><b>AP sum.</b> "Find the sum of all natural numbers between 250 and 1000 which are exactly divisible by 3" → 1,56,375</td><td>J24 Q8b (6) · D24 Q1d (5) · J26 Q8b (6)</td><td>3/3 exact</td><td>Easy</td><td><span class="tag L">LEARN</span></td></tr>
+    <tr class="learn"><td><b>Consumer's surplus.</b> "Demand law p = 20 − 2x − x². Find CS when the market demand is 3" → 27. Also "market price p = 4, demand p = 100 − 8x" → 576</td><td>J24 Q6a (6) · D24 Q1e (5) · J26 Q6a (6)</td><td>3/3</td><td>Easy–Medium</td><td><span class="tag L">LEARN</span></td></tr>
+    <tr class="learn"><td><b>Chain rule.</b> "If y = √u and u = 5 + 7x + x³, find dy/dx" → (7 + 3x²) / (2√(5 + 7x + x³))</td><td>J24 Q3a (6) · D24 Q7(i) (part of 10) · J26 Q3a (6)</td><td>3/3 exact</td><td>Easy (memorise)</td><td><span class="tag N">NEW</span> <span class="tag L">LEARN</span></td></tr>
+    <tr class="learn"><td><b>SYD depreciation, matrix.</b> "Two machines M₁ and M₂ costing Rs 45,000 and Rs 30,000. Each has 5 years life, scrap nil… using matrix notation… sum of the year's digits method"</td><td>J24 Q8a (6) · J26 Q8a (6)</td><td>2/3 exact</td><td>Easy</td><td><span class="tag S">FIX</span> <span class="tag L">LEARN</span></td></tr>
+    <tr class="learn"><td><b>Area.</b> "Area bounded by y = x², the x-axis and the lines x = 2 and x = 3" → (27 − 8)/3 = 19/3 sq units</td><td>J24 Q6b (6) · J26 Q6b (6)</td><td>2/3 exact</td><td>Very easy</td><td><span class="tag N">NEW</span> <span class="tag L">LEARN</span></td></tr>
+    <tr class="learn"><td><b>AP first term.</b> "First term of an A.P. whose common difference is 3 and 7th term is 11" → a + 6(3) = 11 → a = −7</td><td>J24 Q1b (6) · J26 Q1b (6)</td><td>2/3 exact</td><td>Very easy</td><td><span class="tag N">NEW</span> <span class="tag L">LEARN</span></td></tr>
+    <tr class="learn"><td><b>Word arrangements.</b> MATHEMATICS (all) · ACCOUNTANT (vowels together) · EXAMINATION (no two vowels together)</td><td>D24 Q1a (5) · J26 Q2b (6) · J24 Q2b (6)</td><td>3/3, new word each time</td><td>Medium</td><td><span class="tag L">LEARN</span> (method)</td></tr>
+    <tr class="opt"><td><b>Induction.</b> 1³ + … + n³ = [n(n+1)/2]² (twice) · 1 + … + n = n(n+1)/2 (once). A fixed 3-step template.</td><td>J24 Q1a (6) · D24 Q3 (10) · J26 Q1a (6)</td><td>3/3</td><td>Medium</td><td><span class="tag O">IF TIME</span></td></tr>
+    <tr class="opt"><td><b>Absolute max/min on [a, b].</b> Set f′ = 0, then check the end points. 2x² − 8x + 1 on [0,3] → max 1, min −7 · 1 − 6x − x² on [0,4] → max 1, min −39</td><td>J24 Q4b (6) · D24 Q1f (5) · J26 Q4b (6)</td><td>3/3, new function</td><td>Medium</td><td><span class="tag O">IF TIME</span></td></tr>
+    <tr class="opt"><td><b>Implicit.</b> "dy/dx when x³ + y³ = xy" → (y − 3x²)/(3y² − x)</td><td>J24 Q3b (6) · J26 Q3b (6)</td><td>2/3 exact</td><td>Medium (memorise)</td><td><span class="tag O">IF TIME</span></td></tr>
+    <tr class="opt"><td><b>Integration by parts.</b> ∫x log x dx = (x²/2) log x − x²/4 + C · ∫log x/√x dx = 2√x log x − 4√x + C</td><td>J24 Q7a (6) · D24 Q9(i) · J26 Q7a (6)</td><td>3/3 exact</td><td>Medium</td><td><span class="tag O">IF TIME</span></td></tr>
+    <tr class="opt"><td><b>Cricket team</b> (Layout B Q1 only): 11 from 12 → 12; with the captain → 11; without → 1</td><td>D24 Q1g (5)</td><td>1/3</td><td>Very easy</td><td><span class="tag O">1 line</span></td></tr>
+    <tr class="skip"><td><b>Cayley–Hamilton</b> (A³ − 7A² − 5A + 13I = O, find A⁻¹)</td><td>J24 Q5b · D24 Q2 · J26 Q5b</td><td>3/3</td><td>Hard</td><td><span class="tag S">SKIP</span></td></tr>
+    <tr class="skip"><td><b>Gauss–Jordan / Cramer</b> (3 equations)</td><td>J24 Q5a · D24 Q6 · J26 Q5a</td><td>3/3</td><td>Hard</td><td><span class="tag S">SKIP</span></td></tr>
+    <tr class="skip"><td>Counting puzzles (groups of questions, round table, committee), MR→TR, MC→AC, producer surplus with eˣ, input–output, learning curve, five numbers in AP, parametric dy/dx</td><td>one paper each</td><td>1/3</td><td>Medium–Hard</td><td><span class="tag S">SKIP</span></td></tr>
+  </table>
+  <p class="small-note">Some types score 3/3 but are still marked SKIP: Cayley–Hamilton and Gauss–Jordan need long matrix work, and one slip ruins the whole answer. With no background and 2 hours, the minutes are better spent on the green rows.</p>
+</section>
+
+<section class="page">
+  <h2>4 · Videos: checked against their transcripts</h2>
+  <table>
+    <tr><th>Topic</th><th style="width:150px">Link (opens at the start)</th><th>Watch</th><th>Check result</th></tr>
+    <tr><td>AP sum</td><td><a href="https://www.youtube.com/watch?v=yhEgHT7-O9Q&t=3s">▶ v=yhEgHT7-O9Q&amp;t=3s</a></td><td class="nowrap">0:03 → 3:32</td><td><span class="ok">✓ Exact question</span>, Hindi. Corrected times: the question is read at 0:05, 252 at 0:51, n = 250 at 2:50, answer about 3:23. The old 0:38 start skipped the question.</td></tr>
+    <tr><td>Cost function</td><td><a href="https://www.youtube.com/watch?v=uPp1QZZKc8E&t=0s">▶ v=uPp1QZZKc8E&amp;t=0s</a></td><td class="nowrap">0:00 → 5:23</td><td><span class="ok">✓ Same method</span>, English: C = 1500 + 5x + 0.01x², AC, MC, then the actual cost of the next unit (9.01 vs MC 9). <span class="no">The old video (fsOPsD4L8Ek) was dropped</span>: it uses a linear cost, so its MC is a constant and it never does the "next unit" step.</td></tr>
+    <tr><td>SYD matrix</td><td><a href="https://www.youtube.com/watch?v=-tZyJaxhif4&t=395s">▶ v=-tZyJaxhif4&amp;t=395s</a></td><td class="nowrap">6:35 → 13:26</td><td><span class="ok">✓ Method</span>: two machines, written as a matrix. Different numbers (₹31,000 and ₹35,000, 4 years, sum of digits 10). All four timestamps confirmed. The old stop at 13:15 cut off the matrix answer.</td></tr>
+    <tr><td>Consumer's surplus</td><td><a href="https://www.youtube.com/watch?v=rORLQUuVOSg&t=36s">▶ v=rORLQUuVOSg&amp;t=36s</a></td><td class="nowrap">0:36 → 7:02</td><td><span class="ok">✓ Same shape</span>, Hindi: p = 35 − 2x − x², x = 3, answer 27. The CS idea is explained from 0:38 (worth it with no background). The solution starts at 1:51.</td></tr>
+    <tr><td>Arrangements: vowels together</td><td><a href="https://www.youtube.com/watch?v=Cbkm4HLy41M&t=500s">▶ v=Cbkm4HLy41M&amp;t=500s</a></td><td class="nowrap">8:20 → 13:10</td><td><span class="ok">✓ Method</span> with repeated letters (SISTER, ANIMATION, CORPORATION), English.</td></tr>
+    <tr><td>Arrangements: no two vowels together</td><td><a href="https://www.youtube.com/watch?v=7CCDN4q3Ud4&t=534s">▶ v=7CCDN4q3Ud4&amp;t=534s</a></td><td class="nowrap">8:54 → 10:42</td><td><span class="ok">✓ Gap method</span> (BANKER → 480), English. This is the method for EXAMINATION.</td></tr>
+    <tr><td>Chain rule + implicit dy/dx</td><td><a href="https://www.youtube.com/watch?v=7gKRqoOeyPA&t=0s">▶ v=7gKRqoOeyPA&amp;t=0s</a></td><td class="nowrap">0:00 → 1:46</td><td><span class="ok">✓ Same steps</span>, English: x³ + y³ = 3xy → (y − x²)/(y² − x). The paper has xy (no 3), giving (y − 3x²)/(3y² − x). The y³ → 3y²·dy/dx step at 0:14 is the chain rule.</td></tr>
+  </table>
+  <p>Total watch time: <b>30 min 33 s</b> (limit 35). <b>No Hindi video was found</b> that solves the exact cost, SYD, chain-rule or arrangement question. That is why those clips are in English. The plan's written solutions use the exact paper numbers.</p>
+
+  <h2>5 · What to attempt in the hall</h2>
+  <div class="two">
+    <div>
+      <h3>If it is Layout A (any 5 of 8)</h3>
+      <ul>
+        <li><b>Q with SYD + AP sum</b> (was Q8): both parts known → 12</li>
+        <li><b>Q with CS + area</b> (was Q6): both parts known → 12</li>
+        <li><b>Q with cost</b> (was Q4): part (a) → 6</li>
+        <li><b>Q with AP first term</b> (was Q1): part (b) → 6</li>
+        <li><b>Q with chain rule</b> (was Q3): part (a) → 6</li>
+        <li>Backup: the arrangement part (was Q2b) → 6</li>
+      </ul>
+      <p><b>42 marks</b> of questions you have practised. Even after examiner cuts, that is well above a safe 20.</p>
+    </div>
+    <div>
+      <h3>If it is Layout B (Q1 compulsory)</h3>
+      <ul>
+        <li><b>Q1:</b> pick AP sum, CS, MATHEMATICS, and cricket team (or five numbers in AP) → 20</li>
+        <li><b>Cost function question</b> (it was the OR to input–output) → 10</li>
+        <li>Chain-rule question (part i), and any area part → partial marks</li>
+        <li>Write the formula and the first line even if you are stuck: method marks</li>
+      </ul>
+      <p><b>30+ marks</b> of questions you have practised.</p>
+    </div>
+  </div>
+  <div class="warn"><b>Honest limits.</b> This is a prediction from 3 recent papers (plus Feb 2023), not a promise. A new paper can change numbers or swap topics. That is why the plan teaches each <i>method</i> with a second practice sum, not just the remembered answer. Question numbers can also move, so find questions by their <i>words</i>, not by their number.</div>
+
+  <h2>6 · Learning order for 2 hours (most safe marks per minute first)</h2>
+  <table>
+    <tr><th>#</th><th>Learn</th><th>Min</th><th>Why here</th></tr>
+    <tr><td>1</td><td>Cost function</td><td>15</td><td>3/3 exact, plug-in, warms up the calculator</td></tr>
+    <tr><td>2</td><td>AP sum + AP first term</td><td>15</td><td>3/3 + 2/3 exact. The first term takes 2 minutes.</td></tr>
+    <tr><td>3</td><td>Chain rule + implicit (memorise)</td><td>7</td><td>3/3 exact. No numbers to compute.</td></tr>
+    <tr><td>4</td><td>SYD, two machines</td><td>18</td><td>2/3 exact. Pairs with the AP sum in the same question.</td></tr>
+    <tr><td>5</td><td>CS + area</td><td>22</td><td>The same integration rule serves both parts of one question.</td></tr>
+    <tr><td>6</td><td>Arrangements (3 words)</td><td>12</td><td>3/3, but a new word each time, so learn the method.</td></tr>
+  </table>
+  <p>These six rows are the "LEARN" set. Plan v2 (the BBA103 Morning 2-Hour Plan file) is rebuilt in exactly this order.</p>
+</section>
+</body>
+</html>

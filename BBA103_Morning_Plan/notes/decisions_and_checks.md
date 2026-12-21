@@ -67,3 +67,11 @@ Each topic has two practice sums. P1 is the repeated past-paper question (★). 
 
 ## Privacy
 The file contains no student name, college, roll number or business name. Video channel names are left out. The calculator is named only by its model number.
+
+## v2 (21 Dec 2026): rebuilt from the last 3 papers
+- SYD in the papers is two machines (45,000 and 30,000). Three easy repeats were added: AP first term (−7), area 19/3, and the chain rule / implicit dy/dx.
+- The cost clip was replaced: the old one taught a linear cost. The chain-rule clip 7gKRqoOeyPA was added. Total watch time is 30 min 33 s.
+- On the user's request, solutions are written answer-sheet style. Calculator keys appear only in the ⚡ shortcut boxes: AP chains, the SYD constant multiplier, the area chain and the factorial chain.
+- The chain rule moved to 3rd place so the plan fits on 4 pages.
+- Checks: verify.py (165 PASS) replays every keycap in the HTML on the MJ-12D simulator. pyq_verify.py has 60 PASS.
+- Typesetting the answers with KaTeX was started but skipped for time; the answers use plain Unicode math.

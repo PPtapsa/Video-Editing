@@ -97,5 +97,72 @@ PASS [keys] ARR MATHEMATICS vowels together  <AC 8 x 7 x 6 x 5 x 4 x 3 x 2 / 4 x
 PASS [keys] ARR ACCOUNTANT  <AC 10 x 9 x 8 x 7 x 6 x 5 x 4 x 3 x 2 / 16 =>: got 226800, want 226800
 PASS [keys] ARR ACCOUNTANT vowels together  <AC 7 x 6 x 5 x 4 x 3 x 2 / 8 x 12 =>: got 7560, want 7560
 PASS ARR 11! fits 12-digit display: got True, want True
+PASS [keys] SYD M2 per-unit  <AC 30000 / 15 =>: got 2000, want 2000
+PASS [keys] SYD M2 constant multiplier <AC 2000 x 5 = 4 = 3 = 2 = 1 =>: got [Fraction(10000, 1), Fraction(8000, 1), Fraction(6000, 1), Fraction(4000, 1), Fraction(2000, 1)], want [10000, 8000, 6000, 4000, 2000]
+PASS [keys] SYD M2 check total  <AC 10000 + 8000 + 6000 + 4000 + 2000 =>: got 30000, want 30000
+PASS [keys] AP first term 6 x 3  <AC 6 x 3 =>: got 18, want 18
+PASS [keys] AP first term 11 - 18  <AC 11 - 18 =>: got -7, want -7
+PASS [keys] Area (3x3x3 - 8) / 3  left to right  <AC 3 x 3 x 3 - 8 / 3 =>: got 19/3, want 19/3
+PASS [keys] Area 2 x 2 x 2  <AC 2 x 2 x 2 =>: got 8, want 8
+PASS [keys] EXAMINATION consonants 5!/2!  <AC 5 x 4 x 3 x 2 / 2 =>: got 60, want 60
+PASS [keys] EXAMINATION vowels 6!/(2!2!)  <AC 6 x 5 x 4 x 3 x 2 / 4 =>: got 180, want 180
+PASS [keys] EXAMINATION no two vowels together  <AC 60 x 180 =>: got 10800, want 10800
+PASS [keys] EXAMINATION all (same keys as MATHEMATICS)  <AC 11 x 10 x 9 x 8 x 7 x 6 x 5 x 4 x 3 x 2 / 8 =>: got 4989600, want 4989600
+PASS Cost C(21) terms: got (1500, 630, 441, 2571), want (1500, 630, 441, 2571)
+PASS Cost C(20) terms: got (600, 400, 2500), want (600, 400, 2500)
+PASS Cost check MC(20)+1 = 21st unit: got 71, want 71
+PASS Cost P2 AC(10) = 80+20+20: got (Fraction(80, 1), 120, Fraction(120, 1)), want (80, 120, 120)
+PASS Cost P2 MC(10) = 20+4x: got 60, want 60
+PASS Cost P2 C(11) terms: got (220, 242, 1262), want (220, 242, 1262)
+PASS Cost P2 11th unit and check MC+2: got (62, 62), want (62, 62)
+PASS Cost AC at 20 = 75+30+20: got 125, want 125
+PASS AP 999-252 = 747, /3 = 249: got (747, 249, 0), want (747, 249, 0)
+PASS AP 125 x 1251: got 156375, want 156375
+PASS AP first term list: got [-7, -4, -1, 2, 5, 8, 11], want [-7, -4, -1, 2, 5, 8, 11]
+PASS SYD (5x6)/2: got 15, want 15
+PASS SYD matrix rates x [45000 30000]: got [[Fraction(15000, 1), Fraction(10000, 1)], [Fraction(12000, 1), Fraction(8000, 1)], [Fraction(9000, 1), Fraction(6000, 1)], [Fraction(6000, 1), Fraction(4000, 1)], [Fraction(3000, 1), Fraction(2000, 1)]], want [[15000, 10000], [12000, 8000], [9000, 6000], [6000, 4000], [3000, 2000]]
+PASS SYD P2 4(5)/2 and column: got (10, [Fraction(40000, 1), Fraction(30000, 1), Fraction(20000, 1), Fraction(10000, 1)]), want (10, [40000, 30000, 20000, 10000])
+PASS CS P1 p0 and steps: got (5, 42, 27, Fraction(9, 1)), want (5, 42, 27, 9)
+PASS CS P2 x0 = 96/8, 4(12)^2: got (Fraction(12, 1), 576, 576), want (12, 576, 576)
+PASS CS mental check b x0^2/2 + 2c x0^3/3: got 27, want 27
+PASS Area 27/3 - 8/3: got 19/3, want 19/3
+PASS ARR 10!/16, 7!/8, 4!/2!: got (3628800, 226800, 5040, 630, 12), want (3628800, 226800, 5040, 630, 12)
+PASS ARR 11!/8, 5!/2!, 6!/(2!2!): got (39916800, 4989600, 60, 180, 10800), want (39916800, 4989600, 60, 180, 10800)
+PASS [html] screen '20' after ...2 + 3 x 4 =: got True, want True
+PASS [html] screen '15000' after ...3000 x 5 =: got True, want True
+PASS [html] screen '12000' after ...3000 x 5 = 4 =: got True, want True
+PASS [html] screen '250' after ...999 - 252 / 3 + 1 =: got True, want True
+PASS [html] screen '156375' after ...252 + 999 x 250 / 2 =: got True, want True
+PASS [html] screen '3000' after ...45000 / 15 =: got True, want True
+PASS [html] screen '15000' after ...3000 x 5 =: got True, want True
+PASS [html] screen '12000' after ...3000 x 5 = 4 =: got True, want True
+PASS [html] screen '9000' after ...3000 x 5 = 4 = 3 =: got True, want True
+PASS [html] screen '6000' after ...5 = 4 = 3 = 2 =: got True, want True
+PASS [html] screen '3000' after ...4 = 3 = 2 = 1 =: got True, want True
+PASS [html] screen '2000' after ...30000 / 15 =: got True, want True
+PASS [html] screen '10000' after ...2000 x 5 =: got True, want True
+PASS [html] screen '8000' after ...2000 x 5 = 4 =: got True, want True
+PASS [html] screen '6000' after ...2000 x 5 = 4 = 3 =: got True, want True
+PASS [html] screen '4000' after ...5 = 4 = 3 = 2 =: got True, want True
+PASS [html] screen '2000' after ...4 = 3 = 2 = 1 =: got True, want True
+PASS [html] screen '6.3333…' after ...3 x 3 - 8 / 3 =: got True, want True
+PASS [html] screen '226800' after ...4 x 3 x 2 / 16 =: got True, want True
+PASS [html] screen '4989600' after ...4 x 3 x 2 / 8 =: got True, want True
+(replayed 129 keycaps, compared 20 screen values from BBA103 Morning 2-Hour Plan.html)
+PASS [html] the shortcut boxes were replayed (at least 20 screen values): got True, want True
+PASS [html] no calculator keys before the first allowed box: got 0, want 0
+PASS [html] no keys inside a written solution: got 0, want 0
+PASS [html] no keys inside a written solution: got 0, want 0
+PASS [html] no keys inside a written solution: got 0, want 0
+PASS [html] no keys inside a written solution: got 0, want 0
+PASS [privacy] 'ggsipu' not in plan: got False, want False
+PASS [privacy] 'indraprastha' not in plan: got False, want False
+PASS [privacy] 'casio' not in plan: got False, want False
+PASS [privacy] 'roll no' not in plan: got False, want False
+PASS [privacy] 'roll number' not in plan: got False, want False
+PASS [privacy] 'enrol' not in plan: got False, want False
+PASS [privacy] 'tapsa' not in plan: got False, want False
+PASS [privacy] 'chirag' not in plan: got False, want False
+PASS [privacy] 'pptapsa' not in plan: got False, want False
 
 ALL PASS

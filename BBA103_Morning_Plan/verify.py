@@ -281,6 +281,116 @@ key_check("ARR ACCOUNTANT", "AC 10 x 9 x 8 x 7 x 6 x 5 x 4 x 3 x 2 / 16 =", 2268
 key_check("ARR ACCOUNTANT vowels together", "AC 7 x 6 x 5 x 4 x 3 x 2 / 8 x 12 =", 7560)
 check("ARR 11! fits 12-digit display", len(str(f(11))) <= 12, True)
 
+# ---------------------------------------------------------------- v2 additions (from the PYQ check)
+# SYD, the real paper question: two machines 45,000 and 30,000
+key_check("SYD M2 per-unit", "AC 30000 / 15 =", 2000)
+_, sm2 = run("AC 2000 x 5 = 4 = 3 = 2 = 1 =")
+check("[keys] SYD M2 constant multiplier <AC 2000 x 5 = 4 = 3 = 2 = 1 =>", sm2, [10000, 8000, 6000, 4000, 2000])
+key_check("SYD M2 check total", "AC 10000 + 8000 + 6000 + 4000 + 2000 =", 30000)
+# AP first term: a + 6d = 11, d = 3
+key_check("AP first term 6 x 3", "AC 6 x 3 =", 18)
+key_check("AP first term 11 - 18", "AC 11 - 18 =", -7)
+# Area under y = x^2 from 2 to 3 = (27 - 8)/3
+key_check("Area (3x3x3 - 8) / 3  left to right", "AC 3 x 3 x 3 - 8 / 3 =", F(19, 3))
+key_check("Area 2 x 2 x 2", "AC 2 x 2 x 2 =", 8)
+# EXAMINATION: no two vowels together = 5!/2! x C(6,6) x 6!/(2!2!)
+key_check("EXAMINATION consonants 5!/2!", "AC 5 x 4 x 3 x 2 / 2 =", 60)
+key_check("EXAMINATION vowels 6!/(2!2!)", "AC 6 x 5 x 4 x 3 x 2 / 4 =", 180)
+key_check("EXAMINATION no two vowels together", "AC 60 x 180 =", 10800)
+key_check("EXAMINATION all (same keys as MATHEMATICS)", "AC 11 x 10 x 9 x 8 x 7 x 6 x 5 x 4 x 3 x 2 / 8 =", 4989600)
+
+# ---------------------------------------------------------------- plan v2.1: every number in the written (exam-style) solutions
+check("Cost C(21) terms", (1500, 30 * 21, 21 * 21, 1500 + 630 + 441), (1500, 630, 441, 2571))
+check("Cost C(20) terms", (30 * 20, 20 * 20, 1500 + 600 + 400), (600, 400, 2500))
+check("Cost check MC(20)+1 = 21st unit", (30 + 2 * 20) + 1, C(21) - C(20))
+C2 = lambda x: 800 + 20 * x + 2 * x * x
+check("Cost P2 AC(10) = 80+20+20", (F(800, 10), 80 + 20 + 20, F(C2(10), 10)), (80, 120, 120))
+check("Cost P2 MC(10) = 20+4x", 20 + 4 * 10, 60)
+check("Cost P2 C(11) terms", (20 * 11, 2 * 11 * 11, C2(11)), (220, 242, 1262))
+check("Cost P2 11th unit and check MC+2", (C2(11) - C2(10), 60 + 2), (62, 62))
+check("Cost AC at 20 = 75+30+20", F(1500, 20) + 30 + 20, 125)
+check("AP 999-252 = 747, /3 = 249", (999 - 252, (999 - 252) // 3, (999 - 252) % 3), (747, 249, 0))
+check("AP 125 x 1251", 125 * 1251, 156375)
+check("AP first term list", [-7 + 3 * k for k in range(7)], [-7, -4, -1, 2, 5, 8, 11])
+check("SYD (5x6)/2", 5 * 6 // 2, 15)
+check("SYD matrix rates x [45000 30000]", [[F(k, 15) * 45000, F(k, 15) * 30000] for k in (5, 4, 3, 2, 1)],
+      [[15000, 10000], [12000, 8000], [9000, 6000], [6000, 4000], [3000, 2000]])
+check("SYD P2 4(5)/2 and column", (4 * 5 // 2, [F(k, 10) * 100000 for k in (4, 3, 2, 1)]), (10, [40000, 30000, 20000, 10000]))
+check("CS P1 p0 and steps", (20 - 6 - 9, 60 - 9 - 9, 42 - 15, F(27, 3)), (5, 42, 27, 9))
+check("CS P2 x0 = 96/8, 4(12)^2", (F(96, 8), 4 * 144, 1200 - 576 - 48), (12, 576, 576))
+check("CS mental check b x0^2/2 + 2c x0^3/3", F(2 * 9, 2) + F(2 * 27, 3), 27)
+check("Area 27/3 - 8/3", F(27, 3) - F(8, 3), F(19, 3))
+check("ARR 10!/16, 7!/8, 4!/2!", (f(10), f(10) // 16, f(7), f(7) // 8, f(4) // 2), (3628800, 226800, 5040, 630, 12))
+check("ARR 11!/8, 5!/2!, 6!/(2!2!)", (f(11), f(11) // 8, f(5) // 2, f(6) // 4, 60 * 180), (39916800, 4989600, 60, 180, 10800))
+
+# ---------------------------------------------------------------- plan v2: replay EVERY keycap in the HTML
+# Reads the built plan, presses each keycap in document order on the simulator and compares
+# the simulator's screen with every screen value printed in the file (class "scr").
+import html.parser
+import re
+from pathlib import Path
+
+PLAN = Path(__file__).parent / "BBA103 Morning 2-Hour Plan.html"
+
+
+class Replay(html.parser.HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.calc = MJ12D()
+        self.in_scr = False
+        self.buf = ""
+        self.keys_since_ac = []
+        self.n_keys = 0
+        self.n_scr = 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        cls = (a.get("class") or "").split()
+        if "k" in cls and "data-key" in a:
+            key = a["data-key"]
+            self.calc.press(key)
+            self.n_keys += 1
+            self.keys_since_ac = [] if key == "AC" else self.keys_since_ac + [key]
+        if "scr" in cls:
+            self.in_scr, self.buf = True, ""
+
+    def handle_data(self, data):
+        if self.in_scr:
+            self.buf += data
+
+    def handle_endtag(self, tag):
+        if self.in_scr and tag == "span":
+            self.in_scr = False
+            self.n_scr += 1
+            shown = self.buf.strip().replace("−", "-").replace(",", "")
+            disp = self.calc.display
+            if shown.endswith("…"):
+                prefix = shown[:-1]
+                decimals = len(prefix.split(".")[1]) if "." in prefix else 0
+                ok = abs(float(disp) - float(prefix)) < 10 ** (-decimals)
+            else:
+                ok = disp == F(shown)
+            check(f"[html] screen '{self.buf.strip()}' after ...{' '.join(self.keys_since_ac[-8:])}", ok, True)
+
+
+if PLAN.exists():
+    r = Replay()
+    r.feed(PLAN.read_text(encoding="utf-8"))
+    print(f"(replayed {r.n_keys} keycaps, compared {r.n_scr} screen values from {PLAN.name})")
+    check("[html] the shortcut boxes were replayed (at least 20 screen values)", r.n_scr >= 20, True)
+    # keys are allowed only in the shortcut boxes and the page-1 calculator check (user's request)
+    txt = PLAN.read_text(encoding="utf-8")
+    outside = 0
+    for block in re.split(r'<div class="(?:fast|card c0)"', txt)[0:1]:
+        outside += block.count('class="k')
+    check("[html] no calculator keys before the first allowed box", outside, 0)
+    for card in re.findall(r'<div class="card c[1-6]">(.*?)<div class="fast">', txt, re.S):
+        check("[html] no keys inside a written solution", card.count('class="k'), 0)
+    # privacy: nothing that names a person, college, roll number or business
+    low = PLAN.read_text(encoding="utf-8").lower()
+    for bad in ["ggsipu", "indraprastha", "casio", "roll no", "roll number", "enrol", "tapsa", "chirag", "pptapsa"]:
+        check(f"[privacy] '{bad}' not in plan", bad in low, False)
+
 print()
 print("ALL PASS" if not FAILS else f"{len(FAILS)} FAIL(S): {FAILS}")
 sys.exit(1 if FAILS else 0)

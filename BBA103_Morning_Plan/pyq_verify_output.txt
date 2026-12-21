@@ -1,0 +1,71 @@
+--- Induction (Jan24 Q1a, Dec24 Q3: cubes; Jan26 Q1a: naturals)
+PASS 1^3+..+n^3 = (n(n+1)/2)^2 for n=1..60: True
+PASS 1+..+n = n(n+1)/2 for n=1..60: True
+PASS step cubes: (k(k+1)/2)^2 + (k+1)^3 = ((k+1)(k+2)/2)^2: 0
+PASS step naturals: k(k+1)/2 + (k+1) = (k+1)(k+2)/2: 0
+--- AP
+PASS Jan24/Jan26 Q1b first term: a + 6*3 = 11 -> a: -7
+PASS Jan24 Q8b / Dec24 Q1d / Jan26 Q8b sum (250,1000) div by 3: 156375
+PASS Dec24 Q1h five numbers in AP (sum 35, squares 285): [(3, 5, 7, 9, 11)]
+--- Permutations & combinations
+PASS Dec24 Q1a MATHEMATICS: 4989600
+PASS Jan26 Q2b ACCOUNTANT: 226800
+PASS Jan26 Q2b ACCOUNTANT vowels together: 7560
+PASS Jan24 Q2b EXAMINATION all: 4989600
+PASS Jan24 Q2b EXAMINATION no two vowels together (gap method): 10800
+PASS   consonants X M N T N -> 5!/2!: 60
+PASS   gaps C(6,6): 1
+PASS   vowels E A I A I O -> 6!/(2!2!): 180
+PASS Jan26 Q2a 8 persons round table (8-1)!: 5040
+PASS Jan26 Q2a two particular together 6! x 2: 1440
+PASS Jan24 Q2a 6 of 10 (two groups of 5), >=2 each: 200
+PASS Dec24 Q1b committee of 5, >=1 lady (7 gents, 4 ladies): 441
+PASS Dec24 Q1g 11 from 12: 12
+PASS Dec24 Q1g include captain C(11,10): 11
+PASS Dec24 Q1g exclude captain C(11,11): 1
+--- Matrices
+PASS Jan24/Jan26 Q5b A^3-7A^2-5A+13I = O for A=[5 3 1;2 -1 2;4 1 3]: True
+     (note) true characteristic polynomial: x**3 - 7*x**2 - 5*x + 13
+PASS Dec24 Q2 A^3-6A^2+9A-4I = O: True
+PASS Dec24 Q2 A^-1 = (A^2-6A+9I)/4: True
+PASS Jan24 Q5a / Dec24 Q6 Gauss-Jordan x+2y+3z=1, x+3y+5z=2, 2x+5y+9z=3: {X: -1, Y: 1, Z: 0}
+PASS Jan26 Q5a Cramer x-4y-z=11, 2x-5y+2z=39, -3x+2y+z=1: {X: -1, Y: -5, Z: 8}
+     Cramer solution: {X: -1, Y: -5, Z: 8}
+PASS Dec24 Q4 input-output gross output for D=(18,44): [80, 120]
+PASS Jan24/Jan26 Q8a SYD matrix (5x1)(1x2): [[15000, 10000], [12000, 8000], [9000, 6000], [6000, 4000], [3000, 2000]]
+PASS   column totals: [45000, 30000]
+--- Differential calculus
+PASS cost AC(x): x + 30 + 1500/x
+PASS cost MC(x): 2*x + 30
+PASS cost MC(20): 70
+PASS cost 21st unit C(21)-C(20): 71
+PASS chain rule y=sqrt(5+7x+x^3): (3*x**2/2 + 7/2)/sqrt(x**3 + 7*x + 5)
+PASS implicit x^3+y^3=xy: dy/dx: 0
+PASS clip variant x^3+y^3=3xy: dy/dx: 0
+PASS AP -7 + 6*3 = 11: 11
+PASS SYD clip M2 numbers: [14000, 10500, 7000, 3500]
+PASS CS clip p=35-2x-x^2 at x=3: 27
+PASS cost clip C(200): 2900
+PASS cost clip MC(200): 9
+PASS cost clip 201st unit: 901/100
+PASS Dec24 Q7(ii) parametric dy/dx = -(6t^2+4^t log4)(1+t)^2/2: 0
+PASS Jan24 Q4b 2x^2-8x+1 on [0,3] (max,min,crit): (1, -7, [2])
+PASS Jan26 Q4b 1-6x-x^2 on [0,4] (max,min,crit): (1, -39, [])
+PASS Dec24 Q1f 3x^4-2x^3-6x^2+6x+1 on [0,2] (max,min,crit): (21, 1, [1/2, 1])
+--- Integral calculus
+PASS CS p=20-2x-x^2, x0=3: 27
+PASS CS p=100-8x, p0=4 (x0=12): 576
+PASS Area y=x^2, x=2..3: 19/3
+PASS Area between y=x^2 and y=x: 1/6
+PASS int x log x = x^2/2 log x - x^2/4: 0
+PASS int log x/sqrt x = 2 sqrt x log x - 4 sqrt x: 0
+PASS Jan24 Q7b TR: -x**3/3 - x**2 + 15*x
+PASS Jan24 Q7b demand p = TR/x: -x**2/3 - x + 15
+PASS Jan24 Q7b max revenue at x=3: ([-5, 3], 27)
+PASS Jan26 Q7b AC(7) with MC=3(3x+4)^(1/2), FC=2: 80/7
+PASS Dec24 Q1c producer surplus = 0.6e^4 + 0.2: 0
+     PS numeric: 32.9589
+     Dec24 Q8 labour hours 2000(sqrt60 - sqrt35): 3659.77
+PASS Dec24 Q8 labour hours = 2000(sqrt60-sqrt35): 0
+
+ALL PASS
