@@ -51,19 +51,47 @@ const CH = n => { const [a, b] = asked[n] || [0, 0]; return a && b ? '<b class="
 const EXP = {}; rows.forEach(r => EXP[r[0]] = r[4]);
 console.log('asked', JSON.stringify(asked));
 const index = `<h1>BBA211 Security Analysis &amp; Portfolio Management: index</h1>
-<p class="sub"><b>Past papers used:</b> BBA-310 June 2024 (this course under its old code) and MS-225 Feb 2023 (same subject). <b>The Jan 2026 BBA 211 paper is not online</b>, so the counts below are predictions from these two papers plus the syllabus, not a guarantee. <b>Ans.</b> = answer number (from page 3). All numbers checked in Python (56 checks).</p>
+<p class="sub"><b>Past papers used:</b> BBA-310 June 2024 (this course under its old code) and MS-225 Feb 2023 (same subject). <b>The Jan 2026 BBA 211 paper is not online</b>, so the counts below are predictions from these two papers plus the syllabus, not a guarantee. <b>Ans.</b> = answer number (answers from page 4). <b>Page 3 = the 80/20 list.</b> All numbers checked in Python (56 checks).</p>
 <div class="box"><b>Expected paper:</b> 60 marks, 3 hours. Other 60-mark papers of this scheme say “attempt any 5 of 8 questions”, 12 marks each (often 6 + 6); some make Q1 (short notes) compulsory. This paper is <b>mostly theory</b>: learn the points and the tables, then write them out with headings.</div>
 <table class="ix"><colgroup><col style="width:5.5%"><col style="width:21.5%"><col style="width:34%"><col style="width:16%"><col style="width:13%"><col style="width:10%"></colgroup><tr><th>Ans.</th><th>Topic keyword</th><th>YouTube: search keyword + video (Hindi unless marked)</th><th>Asked before + chance</th><th>Expected in your paper</th><th>Diffi&shy;culty</th></tr>
 ${rows.map(r => `<tr><td class="c">${r[0]}</td><td><b>${r[1]}</b></td><td><span class="kw">${r[2]}</span><br>${r[3]}</td><td>${AK(r[0])}<br>${CH(r[0])}</td><td>${r[4]}</td><td>${r[5]}</td></tr>`).join('')}
 </table>
 <p class="sub" style="margin-top:3px"><b>Asked before</b> = questions or parts on this topic in the 2 past papers (counted from the map below). <b>Expected</b> = my estimate for your paper. <b>Chance:</b> Very high = both papers · High = one paper · Medium = syllabus only. Videos come from search results and were not watched; if one doesn't suit you, search the keyword.</p>
 <div class="two">
-<div class="plan p20"><b>🎯 Plan for 20 marks (about 2½ hours)</b><br>Learn <b>Ans. 1, 2, 3, 4, 5</b> and 8. In the hall pick the two questions you know best (risk / fundamental analysis / EMH / Dow theory) and write them in full: 2 × 12 = 24. Then add any short part you know.</div>
-<div class="plan p40"><b>🚀 Plan for 40 marks (about 5 hours)</b><br>All of the 20-mark plan, then <b>6, 7, 9, 10, 13</b>, then 11 and 12. That covers about 4 full questions plus the short parts. Numericals (5, 6, 7, 11, 13) are full marks if the formula line is written.</div>
+<div class="plan p20"><b>🎯 Plan for 20 marks (about 2½ hours)</b><br>Learn <b>Tier 1</b> on page 3: <b>Ans. 1, 2, 5, 4</b>. In the hall pick the two questions you know best and write them in full: 2 × 12 = 24. Then add any short part you know.</div>
+<div class="plan p40"><b>🚀 Plan for 40 marks (about 4–5 hours)</b><br><b>Tiers 1–3</b> on page 3: Ans. 1, 2, 5, 4, then 3, 6, then 8, 9, 7, 10. That covered all 5 questions in both past papers. Numericals get full marks when the formula line is written.</div>
 </div>
 <h2>Past questions → answer number</h2>
 <table class="ix"><tr><th style="width:15%">Paper</th><th>Question → Ans.</th></tr>${pyq.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('')}</table>
 <p class="sub" style="margin-top:4px"><b>⛔ Skip (long or out of syllabus):</b> Sharpe optimal portfolio (2023 Q8b) · two-stage dividend model (learn only the formula in Ans. 6) · three-asset Markowitz · green investing (2024 Q9, not in the BBA 211 syllabus).</p>
+<div style="break-after:page"></div>`;
+
+
+// ---------------- 80/20 PAGE (page 3) ----------------
+const t80 = [
+ ['1','Risk','1','40 min','3×','1 long Q (12)','Actual return ≠ expected. <b>Systematic</b> (market, interest-rate, inflation, exchange-rate; can’t diversify) vs <b>unsystematic</b> (business, financial, credit, liquidity; diversifiable). Measure: σ, CV = σ/mean, β. Draw the diversification curve.'],
+ ['1','Fundamental analysis','2','40 min','3×','1 long Q (12)','Intrinsic value vs price. <b>E-I-C</b>: Economy (GDP, inflation, interest, budget) → Industry (life cycle: pioneering, growth, maturity, decline) → Company (EPS, P/E, ROE, debt, management). Value &gt; price → buy.'],
+ ['1','CAPM','5','40 min','4× (most asked)','1–2 Qs','$E(R)=R_f+\\beta(R_m-R_f)$. Uses: required return; spot over/undervalued shares. Limits: β unstable, one factor. Example: Rf 6%, Rm 12%, β 1.5 → 6 + 1.5 × 6 = <b>15%</b>.'],
+ ['1','Efficient market hypothesis','4','25 min','2×','1 Q (6–12)','Fama (1970). <b>Weak</b> (past prices) → <b>semi-strong</b> (all public info) → <b>strong</b> (public + insider). Reasons for inefficiency: insider trading, behavioural bias, scams (Harshad Mehta 1992), costs.'],
+ ['2','Dow theory','3','25 min','2×','1 Q (5–12)','Tenets: averages discount everything · 3 trends (primary, secondary, minor) · 3 phases (accumulation, public participation, distribution) · averages and volume confirm · trend lasts till a clear reversal. Draw HH–HL.'],
+ ['2','Gordon share value','6','20 min','3×','1 numerical (4–6)','$P_0=\\dfrac{D_1}{k-g}$, $D_1=D_0(1+g)$, $k=\\dfrac{D_1}{P_0}+g$. Example: D0 ₹2.60, g 8%, k 16% → D1 2.808 → P0 = <b>₹35.10</b>. Often joined with CAPM (find k first).'],
+ ['3','Investment vs speculation vs gambling','8','10 min','1×','1 short part (5)','Table: time (long / short / one event), risk (low / high / very high), return (regular / capital gain / win-or-lose), basis (analysis / tips / chance).'],
+ ['3','Mutual funds, NAV, ETF, MMMF','9','20 min','3×','1–2 parts','NAV = (assets − liabilities) ÷ units. ETF trades on the exchange all day; MF bought from the AMC once a day at NAV. MMMF = fund of short-term debt (T-bills, CP, CD) up to 1 year: safe, liquid.'],
+ ['3','CML vs SML','7','15 min','2×','1 part (5–6)','CML: σ on x-axis, efficient portfolios only. SML: β on x-axis, every security. Share above SML = undervalued → buy; below = overvalued → sell.'],
+ ['3','Bonds: YTM, coupon vs zero','10','15 min','3×','1–2 parts','$\\text{YTM}\\approx\\dfrac{C+(F-P)/n}{(F+P)/2}$. Coupon bond pays interest; zero-coupon is issued at a discount, pays face value at maturity. Price ↑ when yield ↓.'],
+];
+const p8020 = `<h1>80/20 page: learn these first, in this order</h1>
+<div class="box"><b>Basis:</b> the only BBA 211 paper (Jan 2026) isn’t online, so this uses 2 papers of the same subject (2024, 2023) + the syllabus. Not a guarantee. <b>The “memorise” column is the true 20%:</b> learn it; open the full answer only to expand.</div>
+<table class="ix e8"><colgroup><col style="width:9%"><col style="width:23%"><col style="width:68%"></colgroup>
+<tr><th>Tier</th><th>Topic · time · asked → expect</th><th>Memorise these lines</th></tr>
+${t80.map(r => `<tr class="tier${r[0]}"><td class="c">${r[0]}<br>Ans.<br>${r[2]}</td><td><b>${r[1]}</b><br>${r[3]} · ${r[4]} → ${r[5]}</td><td>${r[6]}</td></tr>`).join('')}</table>
+<h2>What each tier covered in the past papers (you write 5 questions)</h2>
+<table class="ix"><colgroup><col style="width:20%"><col style="width:20%"><col style="width:32%"><col style="width:28%"></colgroup>
+<tr><th>Learn</th><th>Share of answer pages</th><th>BBA-310 Jun 2024</th><th>MS-225 Feb 2023</th></tr>
+<tr><td><b>Tier 1</b></td><td>31%</td><td><b>3 of 5</b> (Q2, Q5, Q6 or Q7)</td><td><b>2½ of 5</b> (Q4, Q5, ½ Q6)</td></tr>
+<tr><td><b>Tiers 1 + 2</b></td><td>42%</td><td><b>3 of 5</b> + Dow part of Q1</td><td><b>4 of 5</b> (Q3, Q4, Q5, Q6)</td></tr>
+<tr><td><b>Tiers 1 + 2 + 3</b></td><td>67%</td><td><b>5 of 5</b> (+ all Q1 parts, Q8)</td><td><b>5 of 5</b> (+ Q7 SML)</td></tr></table>
+<p class="sub" style="margin-top:4px"><b>🎯 20 marks:</b> Tier 1 (about 2½ h); write 2 questions in full. <b>🚀 40 marks:</b> Tiers 1–3 (about 4–5 h). Extra 30 min: Ans. 13 (new in syllabus). Leave Ans. 11, 12, 14–17 for last.</p>
 <div style="break-after:page"></div>`;
 
 // ---------------- SVG diagrams ----------------
@@ -331,7 +359,7 @@ A.push(Q('17. Short notes bank', '[for a compulsory Q1 or the MS-225 Q2 type]', 
 <li><b>Index fund / SIP:</b> an index fund copies an index such as the Nifty 50 at low cost (passive). A SIP invests a fixed sum every month, giving rupee-cost averaging.</li>
 <li><b>Indifference curve:</b> all risk–return combinations that give an investor the same satisfaction. Steeper curves mean a more risk-averse investor.</li></ul>`));
 
-const body = index + `<h1>BBA211 SAPM: answer sheet (write it like this)</h1>
+const body = index + p8020 + `<h1>BBA211 SAPM: answer sheet (write it like this)</h1>
 <p class="sub">Order = what to learn first. <b>[source]</b> = where the question was asked before. Every number was checked in Python. <b>How to write every answer:</b> meaning (2 lines) → headings with 5–7 points → a table for any “distinguish” question → a diagram if there is one → 1-line conclusion. Numericals: Given → formula → put the values → ∴ answer.</p>` + A.join('\n');
 
 const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>BBA211 SAPM Answer Sheet</title><style>${css}
@@ -353,7 +381,7 @@ a{color:#0b4fb3;font-weight:700;text-decoration:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.two.w{grid-template-columns:1.45fr 1fr}
 .fig{width:100%;max-height:44mm;font-family:inherit}.small{font-size:11pt;color:#222}
 .plan{border-radius:6px;padding:4px 7px;margin:4px 0}.p20{background:#e8f6ea;border:1.5px solid #1b7a2c}.p40{background:#eef0ff;border:1.5px solid #3a3ac0}
-.sn li{margin-bottom:2px}
+.sn li{margin-bottom:2px}.e8 td{line-height:1.16;padding-top:1px;padding-bottom:1px}.tier1 td:first-child{background:#d8f0dc!important}.tier2 td:first-child{background:#fff3cd!important}.tier3 td:first-child{background:#e3e8ff!important}
 </style></head><body>${M(body)}</body></html>`;
 fs.writeFileSync(OUT + '.html', html);
 (async () => {

@@ -49,11 +49,14 @@ PASS SD 10.7406 want 10.74
 PASS Price from P/E 120.0 want 120
 PASS Min-risk wA = 176/196 0.898 want 0.898
 PASS Zero-coupon price 680.5832 want 680.58
-ALL PASS 51 checks
+PASS 80/20 CAPM example 6+1.5*6 15.0 want 15
+PASS 80/20 Gordon D1 2.808 want 2.808
+PASS 80/20 Gordon P0 35.1 want 35.1
+ALL PASS 54 checks
 PASS A-E required A 15.8 want 15.8
 PASS A-E required B 14.6 want 14.6
 PASS A-E required C 13.4 want 13.4
 PASS A-E required D 12.8 want 12.8
 PASS A-E required E 13.2 want 13.2
 [('A', 'under'), ('B', 'over'), ('C', 'under'), ('D', 'over'), ('E', 'under')]
-ALL PASS 56 checks
+ALL PASS 59 checks

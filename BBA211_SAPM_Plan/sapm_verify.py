@@ -63,6 +63,10 @@ chk('Price from P/E', 8*15, 120)
 covAB = 0.5*10*16; wA = (16**2 - covAB)/(10**2 + 16**2 - 2*covAB); chk('Min-risk wA = 176/196', wA, 0.898, 0.001)
 # N. Zero-coupon bond price: F 1000, 5 yrs, 8%
 chk('Zero-coupon price', 1000/1.08**5, 680.58, 0.01)
+# 80/20 page examples
+chk('80/20 CAPM example 6+1.5*6', 6 + 1.5*(12-6), 15)
+chk('80/20 Gordon D1', 2.60*1.08, 2.808)
+chk('80/20 Gordon P0', 2.60*1.08/(0.16-0.08), 35.10)
 print('ALL PASS' if all(ok) else 'SOME FAIL', len(ok), 'checks')
 # O. MS-225 A-to-E table: Rf (T-bills) 9, Rm (NIFTY) 13
 res = []
